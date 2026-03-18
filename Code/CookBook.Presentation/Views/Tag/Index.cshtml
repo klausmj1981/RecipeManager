@@ -1,0 +1,57 @@
+@model TagViewModel
+@{
+    ViewData["Title"] = "Manage Tags";
+}
+
+<div class="page-header">
+    <h1 class="page-title"><i class="bi bi-tags me-2"></i>Manage Tags</h1>
+</div>
+
+<div class="row g-4">
+    <!-- Add tag -->
+    <div class="col-md-5">
+        <div class="form-card">
+            <h5 class="form-card-title">Add New Tag</h5>
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="input-group">
+                    <input type="text" name="name" class="form-control"
+                           placeholder="Tag name (e.g. Vegetarian, Quick)" maxlength="100" required />
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i> Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tag list -->
+    <div class="col-md-7">
+        <div class="form-card">
+            <h5 class="form-card-title">Existing Tags (@Model.Tags.Count)</h5>
+
+            @if (!Model.Tags.Any())
+            {
+                <p class="text-muted">No tags yet. Add your first tag above.</p>
+            }
+            else
+            {
+                <div class="tag-list">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <div class="tag-list-item">
+                            <span class="tag-badge tag-badge-lg">@tag.Name</span>
+                            <form asp-action="Delete" asp-route-id="@tag.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete tag &quot;@tag.Name&quot;? It will be removed from all recipes.');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link btn-sm text-danger p-0 ms-2" title="Delete tag">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

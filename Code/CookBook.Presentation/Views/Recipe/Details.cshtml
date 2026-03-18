@@ -1,0 +1,140 @@
+@model CookBook.Data.Models.Recipe
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="page-header">
+    <div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm mb-2">
+            <i class="bi bi-arrow-left me-1"></i> All Recipes
+        </a>
+        <h1 class="page-title">@Model.Title</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">
+            <i class="bi bi-pencil me-1"></i> Edit
+        </a>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+              onsubmit="return confirm('Delete this recipe?');">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-trash me-1"></i> Delete
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="recipe-detail">
+
+    <!-- Hero image -->
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <div class="recipe-hero-image">
+            <img src="@Model.ImagePath" alt="@Model.Title" />
+        </div>
+    }
+
+    <!-- Time bar -->
+    <div class="recipe-time-bar">
+        <div class="time-item">
+            <span class="time-label">Prep Time</span>
+            <span class="time-value">@Model.PrepTimeMinutes min</span>
+        </div>
+        <div class="time-divider"></div>
+        <div class="time-item">
+            <span class="time-label">Cook Time</span>
+            <span class="time-value">@Model.CookTimeMinutes min</span>
+        </div>
+        <div class="time-divider"></div>
+        <div class="time-item time-total">
+            <span class="time-label">Total Time</span>
+            <span class="time-value">@Model.TotalTimeMinutes min</span>
+        </div>
+    </div>
+
+    <!-- Tags -->
+    @if (Model.Tags.Any())
+    {
+        <div class="recipe-section">
+            <div class="recipe-tags">
+                @foreach (var tag in Model.Tags)
+                {
+                    <span class="tag-badge tag-badge-lg">@tag.Name</span>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Description -->
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <div class="recipe-section">
+            <h2 class="section-title"><i class="bi bi-info-circle me-2"></i>Description</h2>
+            <p class="recipe-description">@Model.Description</p>
+        </div>
+    }
+
+    <!-- Source -->
+    @if (!string.IsNullOrEmpty(Model.Source))
+    {
+        <div class="recipe-section">
+            <h2 class="section-title"><i class="bi bi-link-45deg me-2"></i>Source</h2>
+            @if (Uri.TryCreate(Model.Source, UriKind.Absolute, out var uri) &&
+                 (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+            {
+                <a href="@Model.Source" target="_blank" rel="noopener noreferrer" class="recipe-source-link">
+                    @Model.Source <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                </a>
+            }
+            else
+            {
+                <p class="recipe-source-text">@Model.Source</p>
+            }
+        </div>
+    }
+
+    <!-- Ingredients -->
+    @if (Model.Ingredients.Any())
+    {
+        <div class="recipe-section">
+            <h2 class="section-title"><i class="bi bi-basket me-2"></i>Ingredients</h2>
+            <ul class="recipe-ingredients">
+                @foreach (var ingredient in Model.Ingredients.OrderBy(i => i.SortOrder))
+                {
+                    <li class="recipe-ingredient">@ingredient.Text</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <!-- Steps -->
+    @if (Model.Steps.Any())
+    {
+        <div class="recipe-section">
+            <h2 class="section-title"><i class="bi bi-list-ol me-2"></i>Steps</h2>
+            <ol class="recipe-steps">
+                @foreach (var step in Model.Steps.OrderBy(s => s.StepNumber))
+                {
+                    <li class="recipe-step">
+                        <span class="step-number">@step.StepNumber</span>
+                        <span class="step-instruction">@step.Instruction</span>
+                    </li>
+                }
+            </ol>
+        </div>
+    }
+
+    <!-- Notes – inline editable, auto-saves on blur -->
+    <div class="recipe-section">
+        <h2 class="section-title">
+            <i class="bi bi-sticky me-2"></i>Notes
+            <span id="notesSaveStatus" class="notes-save-status ms-2"></span>
+        </h2>
+        <textarea id="notesEditable"
+                  data-recipe-id="@Model.Id"
+                  class="recipe-notes-editable"
+                  rows="5"
+                  placeholder="Click here to add notes, tips, or variations…">@Model.Notes</textarea>
+    </div>
+
+</div>

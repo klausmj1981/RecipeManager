@@ -1,0 +1,52 @@
+@model RecipeFormViewModel
+@{
+    ViewData["Title"] = "Add Recipe";
+}
+
+<div class="page-header">
+    <div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm mb-2">
+            <i class="bi bi-arrow-left me-1"></i> All Recipes
+        </a>
+        <h1 class="page-title"><i class="bi bi-plus-circle me-2"></i>Add Recipe</h1>
+    </div>
+</div>
+
+<div class="recipe-form-container">
+
+    <!-- ── Import from URL ──────────────────────────────────────── -->
+    <div class="import-card form-card mb-4">
+        <h5 class="form-card-title">
+            <i class="bi bi-cloud-download me-1"></i> Import from URL
+        </h5>
+        <p class="text-muted small mb-3">
+            Paste any recipe page URL and click <strong>Import</strong> to auto-fill the form below.
+            You can review and edit everything before saving.
+        </p>
+
+        <div class="input-group">
+            <input type="url" id="importUrl" class="form-control"
+                   placeholder="https://www.example.com/recipes/pasta-carbonara" />
+            <button type="button" id="importBtn" class="btn btn-outline-primary">
+                <i class="bi bi-cloud-download me-1"></i> Import
+            </button>
+        </div>
+
+        <div id="importStatus" class="mt-2" role="alert" aria-live="polite"></div>
+    </div>
+
+    <!-- ── Recipe Form ───────────────────────────────────────────── -->
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="recipeForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        @await Html.PartialAsync("_RecipeFormFields", Model)
+
+        <div class="form-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg me-1"></i> Save Recipe
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,33 @@
+@model RecipeFormViewModel
+@{
+    ViewData["Title"] = "Edit Recipe";
+}
+
+<div class="page-header">
+    <div>
+        <a asp-controller="Recipe" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm mb-2">
+            <i class="bi bi-arrow-left me-1"></i> Back to Recipe
+        </a>
+        <h1 class="page-title"><i class="bi bi-pencil me-2"></i>Edit Recipe</h1>
+    </div>
+</div>
+
+<div class="recipe-form-container">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" id="recipeForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        @await Html.PartialAsync("_RecipeFormFields", Model)
+
+        <div class="form-actions">
+            <a asp-controller="Recipe" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg me-1"></i> Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}

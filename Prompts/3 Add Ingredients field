@@ -1,0 +1,38 @@
+Create an CookBook webApp based on the following technologies: 
+- Hosted in IIS
+- Running on .Net Core 
+- Mainnly serverside code, but frountend/JS is fine as well. 
+- Data should be stored in a Microsoft SQL Database
+- Database creation/migration should be done with DbUp 
+- Used Identity Provide for handling login. 
+- Data should be classic SQL Requests/Command Repository classes. 
+- Use Dapper for casting database records to Objects  
+
+I want a project sture as following: 
+Presentation.csproj
+Should contain all logics for presentation. Controller, ViewModels, Views, APi Endpoints and Frontend code
+
+Data.csproj	
+Should contain all data repositories for database access
+Should contain data objects used by Dapper. 
+
+
+The App: 
+I would like you to create a website with login option(premake a used with username: Klausmj and password: B) 
+I is a digital cookbook similar to https://app.cookbookmanager.com/ with the following feature. 
+
+Frontpage should be an overview of recipies, with a left hand navigation. 
+Navitation should contain the following links: 
+- "All Recipes" - Shows the frontpage with an overview of all recipies.
+- "Add Recipe" - Shows the "Add Recipe" page. 
+- "Tags" - Shows the "Manage Tags" pages, which is a list of strings that the user can use from in the "Tags" field on the recipe.
+
+Recipes should contain the following: 
+- Title  
+- Image
+- Fields for "Prep Time", "Cook Time" and a computed field for "Total Time" which is Prep Rime + Cook Time
+- List of Tags(from a list)
+- Description
+- Source (can be a Url or a reference to a book) 
+- List of Steps 
+- Notes area

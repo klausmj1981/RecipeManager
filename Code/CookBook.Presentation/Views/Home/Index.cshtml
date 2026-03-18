@@ -1,0 +1,96 @@
+@model IEnumerable<CookBook.Data.Models.Recipe>
+@{
+    ViewData["Title"] = "All Recipes";
+    var allTags = Model.SelectMany(r => r.Tags).DistinctBy(t => t.Id).OrderBy(t => t.Name).ToList();
+}
+
+<div class="page-header">
+    <h1 class="page-title"><i class="bi bi-grid-3x3-gap me-2"></i>All Recipes</h1>
+    <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Add Recipe
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-journal-plus empty-icon"></i>
+        <h3>No recipes yet</h3>
+        <p>Start building your collection by adding your first recipe.</p>
+        <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary mt-2">
+            <i class="bi bi-plus-lg me-1"></i> Add Your First Recipe
+        </a>
+    </div>
+}
+else
+{
+    @if (allTags.Any())
+    {
+        <div class="tag-filter-bar" id="tagFilterBar">
+            <button class="tag-filter-pill active" data-tag-id="all">
+                <i class="bi bi-grid me-1"></i>All
+            </button>
+            @foreach (var tag in allTags)
+            {
+                <button class="tag-filter-pill" data-tag-id="@tag.Id">@tag.Name</button>
+            }
+        </div>
+        <p class="tag-filter-count text-muted small mb-3" id="filterCount"></p>
+    }
+
+    <div class="recipe-grid" id="recipeGrid">
+        @foreach (var recipe in Model)
+        {
+            var tagIds = string.Join(",", recipe.Tags.Select(t => t.Id));
+            <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.Id"
+               class="recipe-card" data-tag-ids="@tagIds">
+                <div class="recipe-card-image">
+                    @if (!string.IsNullOrEmpty(recipe.ImagePath))
+                    {
+                        <img src="@recipe.ImagePath" alt="@recipe.Title" />
+                    }
+                    else
+                    {
+                        <div class="recipe-card-image-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    }
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-card-title">@recipe.Title</h3>
+
+                    <div class="recipe-card-times">
+                        @if (recipe.PrepTimeMinutes > 0)
+                        {
+                            <span class="time-badge" title="Prep time">
+                                <i class="bi bi-clock"></i> @recipe.PrepTimeMinutes min prep
+                            </span>
+                        }
+                        @if (recipe.CookTimeMinutes > 0)
+                        {
+                            <span class="time-badge" title="Cook time">
+                                <i class="bi bi-fire"></i> @recipe.CookTimeMinutes min cook
+                            </span>
+                        }
+                    </div>
+
+                    @if (recipe.Tags.Any())
+                    {
+                        <div class="recipe-card-tags">
+                            @foreach (var tag in recipe.Tags)
+                            {
+                                <span class="tag-badge">@tag.Name</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </a>
+        }
+    </div>
+
+    <div class="empty-state d-none" id="noFilterResults">
+        <i class="bi bi-funnel empty-icon"></i>
+        <h3>No recipes match</h3>
+        <p>Try selecting fewer tags or click <strong>All</strong> to reset the filter.</p>
+    </div>
+}

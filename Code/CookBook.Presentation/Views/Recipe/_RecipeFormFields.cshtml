@@ -1,0 +1,164 @@
+@model RecipeFormViewModel
+
+<div class="form-card">
+    <h5 class="form-card-title">Basic Info</h5>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label fw-semibold"></label>
+        <input asp-for="Title" class="form-control" placeholder="Recipe title" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Image</label>
+        @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+        {
+            <div class="mb-2">
+                <img src="@Model.ExistingImagePath" class="img-preview" id="imagePreview" alt="Current image" />
+            </div>
+        }
+        else
+        {
+            <div class="img-preview-placeholder" id="imagePreviewPlaceholder">
+                <i class="bi bi-image"></i>
+                <span>No image selected</span>
+            </div>
+            <img src="" class="img-preview d-none" id="imagePreview" alt="Preview" />
+        }
+        <input type="file" asp-for="Image" class="form-control mt-2" accept="image/*" id="imageInput" />
+        <input type="hidden" asp-for="ImportedImageUrl" id="importedImageUrl" />
+        @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+        {
+            <input type="hidden" asp-for="ExistingImagePath" />
+        }
+    </div>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Timing</h5>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="PrepTimeMinutes" class="form-label fw-semibold"></label>
+            <div class="input-group">
+                <input asp-for="PrepTimeMinutes" class="form-control time-input" type="number" min="0" id="prepTime" />
+                <span class="input-group-text">min</span>
+            </div>
+            <span asp-validation-for="PrepTimeMinutes" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="CookTimeMinutes" class="form-label fw-semibold"></label>
+            <div class="input-group">
+                <input asp-for="CookTimeMinutes" class="form-control time-input" type="number" min="0" id="cookTime" />
+                <span class="input-group-text">min</span>
+            </div>
+            <span asp-validation-for="CookTimeMinutes" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Total Time</label>
+            <div class="input-group">
+                <input class="form-control" type="number" id="totalTime" readonly value="@(Model.PrepTimeMinutes + Model.CookTimeMinutes)" />
+                <span class="input-group-text">min</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Tags</h5>
+
+    @if (Model.AvailableTags.Any())
+    {
+        <div class="tag-selector">
+            @for (var i = 0; i < Model.AvailableTags.Count; i++)
+            {
+                var tag = Model.AvailableTags[i];
+                var isSelected = Model.SelectedTagIds.Contains(tag.Id);
+                <label class="tag-checkbox-label @(isSelected ? "selected" : "")">
+                    <input type="checkbox"
+                           name="SelectedTagIds"
+                           value="@tag.Id"
+                           @(isSelected ? "checked" : "")
+                           class="tag-checkbox" />
+                    @tag.Name
+                </label>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted small">
+            No tags yet. <a asp-controller="Tag" asp-action="Index">Manage tags</a> to add some.
+        </p>
+    }
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Description</h5>
+    <textarea asp-for="Description" class="form-control" rows="4"
+              placeholder="Describe this recipe..."></textarea>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Source</h5>
+    <input asp-for="Source" class="form-control"
+           placeholder="URL or book reference (e.g. https://example.com or 'Joy of Cooking p. 42')" />
+    <span asp-validation-for="Source" class="text-danger small"></span>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Ingredients</h5>
+
+    <div id="ingredientsContainer">
+        @if (Model.Ingredients.Any())
+        {
+            for (var i = 0; i < Model.Ingredients.Count; i++)
+            {
+                <div class="ingredient-row" data-index="@i">
+                    <span class="drag-handle" title="Drag to reorder"><i class="bi bi-grip-vertical"></i></span>
+                    <input type="text" name="Ingredients[@i]" class="form-control"
+                           placeholder="e.g. 2 cups all-purpose flour"
+                           value="@Model.Ingredients[i]" />
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-ingredient" title="Remove">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            }
+        }
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="addIngredientBtn">
+        <i class="bi bi-plus-lg me-1"></i> Add Ingredient
+    </button>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Steps</h5>
+
+    <div id="stepsContainer">
+        @if (Model.Steps.Any())
+        {
+            for (var i = 0; i < Model.Steps.Count; i++)
+            {
+                <div class="step-row" data-index="@i">
+                    <span class="step-num">@(i + 1)</span>
+                    <textarea name="Steps[@i]" class="form-control step-textarea" rows="2"
+                              placeholder="Describe this step...">@Model.Steps[i]</textarea>
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-step" title="Remove step">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            }
+        }
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="addStepBtn">
+        <i class="bi bi-plus-lg me-1"></i> Add Step
+    </button>
+</div>
+
+<div class="form-card">
+    <h5 class="form-card-title">Notes</h5>
+    <textarea asp-for="Notes" class="form-control" rows="4"
+              placeholder="Any tips, variations, or notes..."></textarea>
+</div>
