@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using CookBook.Presentation.ViewModels;
+using RecipeManager.Presentation.ViewModels;
 using HtmlAgilityPack;
 
-namespace CookBook.Presentation.Services;
+namespace RecipeManager.Presentation.Services;
 
 public class RecipeImportService
 {

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace CookBook.Presentation.ViewModels;
+namespace RecipeManager.Presentation.ViewModels;
 
 public class LoginViewModel
 {

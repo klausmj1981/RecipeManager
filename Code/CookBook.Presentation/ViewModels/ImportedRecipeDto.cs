@@ -1,4 +1,4 @@
-namespace CookBook.Presentation.ViewModels;
+namespace RecipeManager.Presentation.ViewModels;
 
 public class ImportedRecipeDto
 {

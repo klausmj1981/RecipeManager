@@ -1,8 +1,8 @@
-using CookBook.Data;
-using CookBook.Data.Identity;
-using CookBook.Data.Models;
-using CookBook.Data.Repositories;
-using CookBook.Presentation.Services;
+using RecipeManager.Data;
+using RecipeManager.Data.Identity;
+using RecipeManager.Data.Models;
+using RecipeManager.Data.Repositories;
+using RecipeManager.Presentation.Services;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);

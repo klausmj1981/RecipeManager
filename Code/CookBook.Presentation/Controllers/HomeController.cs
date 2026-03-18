@@ -1,8 +1,8 @@
-using CookBook.Data.Repositories;
+using RecipeManager.Data.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CookBook.Presentation.Controllers;
+namespace RecipeManager.Presentation.Controllers;
 
 [Authorize]
 public class HomeController : Controller

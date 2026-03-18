@@ -1,8 +1,8 @@
-using CookBook.Data.Models;
+using RecipeManager.Data.Models;
 using Dapper;
 using Microsoft.Data.SqlClient;
 
-namespace CookBook.Data.Repositories;
+namespace RecipeManager.Data.Repositories;
 
 public class RecipeRepository : IRecipeRepository
 {

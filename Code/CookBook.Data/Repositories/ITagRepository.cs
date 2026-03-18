@@ -1,6 +1,6 @@
-using CookBook.Data.Models;
+using RecipeManager.Data.Models;
 
-namespace CookBook.Data.Repositories;
+namespace RecipeManager.Data.Repositories;
 
 public interface ITagRepository
 {

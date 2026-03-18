@@ -1,11 +1,10 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34309.116
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CookBook.Data", "CookBook.Data\CookBook.Data.csproj", "{8F9A1B2C-3D4E-5F60-A7B8-C9D0E1F23456}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecipeManager.Data", "CookBook.Data\RecipeManager.Data.csproj", "{8F9A1B2C-3D4E-5F60-A7B8-C9D0E1F23456}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CookBook.Presentation", "CookBook.Presentation\CookBook.Presentation.csproj", "{1A2B3C4D-5E6F-7080-9A0B-C1D2E3F45678}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecipeManager.Presentation", "CookBook.Presentation\RecipeManager.Presentation.csproj", "{1A2B3C4D-5E6F-7080-9A0B-C1D2E3F45678}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

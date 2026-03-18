@@ -1,11 +1,11 @@
-using CookBook.Data.Models;
-using CookBook.Data.Repositories;
-using CookBook.Presentation.Services;
-using CookBook.Presentation.ViewModels;
+using RecipeManager.Data.Models;
+using RecipeManager.Data.Repositories;
+using RecipeManager.Presentation.Services;
+using RecipeManager.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CookBook.Presentation.Controllers;
+namespace RecipeManager.Presentation.Controllers;
 
 [Authorize]
 public class RecipeController : Controller

@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CookBook.Data\CookBook.Data.csproj" />
+    <ProjectReference Include="..\CookBook.Data\RecipeManager.Data.csproj" />
   </ItemGroup>
 
 </Project>

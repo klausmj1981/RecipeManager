@@ -1,9 +1,9 @@
-using CookBook.Data.Models;
-using CookBook.Presentation.ViewModels;
+using RecipeManager.Data.Models;
+using RecipeManager.Presentation.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CookBook.Presentation.Controllers;
+namespace RecipeManager.Presentation.Controllers;
 
 public class AccountController : Controller
 {

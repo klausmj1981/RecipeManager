@@ -1,6 +1,6 @@
-using CookBook.Data.Models;
+using RecipeManager.Data.Models;
 
-namespace CookBook.Presentation.ViewModels;
+namespace RecipeManager.Presentation.ViewModels;
 
 public class TagViewModel
 {

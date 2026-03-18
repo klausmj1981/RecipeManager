@@ -1,9 +1,9 @@
-using CookBook.Data.Models;
+using RecipeManager.Data.Models;
 using Dapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 
-namespace CookBook.Data.Identity;
+namespace RecipeManager.Data.Identity;
 
 public class DapperUserStore :
     IUserStore<ApplicationUser>,

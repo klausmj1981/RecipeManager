@@ -1,4 +1,4 @@
-namespace CookBook.Data.Models;
+namespace RecipeManager.Data.Models;
 
 public class RecipeIngredient
 {

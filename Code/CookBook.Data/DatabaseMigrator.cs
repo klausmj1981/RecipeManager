@@ -1,7 +1,7 @@
 using DbUp;
 using System.Reflection;
 
-namespace CookBook.Data;
+namespace RecipeManager.Data;
 
 public static class DatabaseMigrator
 {
